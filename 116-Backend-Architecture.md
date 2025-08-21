@@ -143,8 +143,6 @@ This module equips decision-makers with the knowledge needed to fine-tune conten
 
 - Serilog (with Seq sink) – for structured logging, diagnostics, and operational monitoring. ⚠️ **Note**: This can be changed later to use OpenTelemetry with Grafana.
 
-- Keycloak – as the identity provider, supporting OAuth2 and OpenID Connect for secure authentication and authorization workflows.
-
 This technology stack is designed around modern software architecture principles, including Clean Architecture, Domain-Driven Design (DDD), Vertical Slice Architecture, and CQRS patterns. It enables the building of a modular, maintainable system while allowing for reliable messaging (via the Outbox pattern) and scalable event-driven processes across the platform.
 
 ### ✅ ASP.NET Core (Minimal APIs)
@@ -208,13 +206,8 @@ RabbitMQ provides asynchronous inter-module communication. It’s ideal for deco
 
 MassTransit simplifies working with RabbitMQ by handling connections, retries, and message serialization. It also supports sagas for complex workflows.
 
-### ✅ OAuth2 + OpenID Connect with Keycloak
-Keycloak is used as the identity provider for authentication and authorization. It supports OAuth2 and OpenID Connect flows for secure token-based access control.
-
-Admins authenticate against Keycloak, and the API validates JWT tokens for each request. Role-based access control ensures permissions are enforced across modules.
-
-### ✅ Docker Compose (Keycloak, RabbitMQ, PostgreSQL, Redis)
-Docker Compose manages service dependencies during development and deployment. It orchestrates Keycloak, RabbitMQ, PostgreSQL, Redis, and Seq, allowing you to spin up the full stack locally or in CI/CD pipelines.
+### ✅ Docker Compose (RabbitMQ, PostgreSQL, Redis)
+Docker Compose manages service dependencies during development and deployment. It orchestrates RabbitMQ, PostgreSQL, Redis, and Seq, allowing you to spin up the full stack locally or in CI/CD pipelines.
 
 This supports rapid testing and reduces friction when onboarding new developers.
 
